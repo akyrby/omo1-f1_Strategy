@@ -1,0 +1,165 @@
+:root {
+  --red: #ef3340;
+  --ink: #111827;
+  --muted: #687386;
+  --line: #e8ebf0;
+  --soft: #f5f6f8;
+  --green: #13a873;
+  --navy: #151d2d;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: "DM Sans", sans-serif; color: var(--ink); background: #f7f8fa; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 235px; background: #101725; color: #fff; padding: 26px 16px 18px; display: flex; flex-direction: column; z-index: 10; }
+.brand { display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 9px; margin-bottom: 34px; }
+.brand-mark { width: 38px; height: 38px; border: 2px solid #fff; border-radius: 50%; display: grid; place-items: center; font: 800 16px "Manrope"; }
+.brand-mark span { color: var(--red); }
+.brand strong { display: block; font: 800 13px "Manrope"; letter-spacing: .7px; }
+.brand small { display: block; color: #8791a2; font-size: 9px; letter-spacing: 1.7px; margin-top: 3px; }
+.nav { display: grid; gap: 5px; }
+.nav-item { border: 0; background: transparent; color: #9da7b8; height: 44px; border-radius: 8px; display: flex; align-items: center; gap: 12px; padding: 0 12px; text-align: left; }
+.nav-item:hover { background: #1a2435; color: #fff; }
+.nav-item.active { background: var(--red); color: #fff; }
+.nav-icon { width: 20px; text-align: center; font-size: 18px; }
+.sidebar-footer { margin-top: auto; border-top: 1px solid #263044; padding: 17px 8px 0; display: flex; gap: 10px; align-items: flex-start; }
+.sidebar-footer strong, .sidebar-footer small { display: block; }
+.sidebar-footer strong { font-size: 12px; }
+.sidebar-footer small { color: #8791a2; margin-top: 3px; font-size: 10px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #27c68a; margin-top: 3px; box-shadow: 0 0 0 3px rgba(39,198,138,.12); }
+
+main { margin-left: 235px; min-height: 100vh; }
+.topbar { height: 88px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 38px; }
+.eyebrow { margin: 0 0 5px; color: #98a0af; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+.topbar h1 { margin: 0; font: 800 20px "Manrope"; }
+.topbar-actions { display: flex; align-items: center; gap: 12px; }
+.icon-button { width: 40px; height: 40px; border: 1px solid var(--line); background: #fff; border-radius: 50%; position: relative; }
+.notification { position: absolute; right: 8px; top: 7px; width: 6px; height: 6px; background: var(--red); border-radius: 50%; border: 1px solid #fff; }
+.profile-button { border: 0; background: transparent; display: flex; align-items: center; gap: 9px; text-align: left; }
+.profile-button strong, .profile-button small { display: block; }
+.profile-button strong { font-size: 12px; }
+.profile-button small { color: var(--muted); font-size: 10px; margin-top: 2px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: #202939; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+
+.view { display: none; padding: 28px 38px 40px; }
+.view.active { display: block; }
+.race-banner { height: 145px; border-radius: 12px; color: #fff; background: linear-gradient(105deg, rgba(17,24,39,.97), rgba(17,24,39,.76)), url("https://images.unsplash.com/photo-1532906619279-a4bca1f39a06?auto=format&fit=crop&w=1600&q=80") center 58%/cover; display: flex; align-items: center; justify-content: space-between; padding: 28px 32px; box-shadow: 0 8px 24px rgba(20,27,40,.08); }
+.race-banner h2 { font: 800 28px "Manrope"; margin: 0 0 7px; }
+.race-banner p:last-child { margin: 0; color: #cbd2dc; font-size: 12px; }
+.race-banner .eyebrow { color: #ff9ba2; }
+.race-progress { width: 190px; }
+.race-progress span { font-size: 11px; color: #cbd2dc; }
+.race-progress strong { float: right; font-size: 12px; }
+.progress-track { height: 5px; background: rgba(255,255,255,.18); border-radius: 10px; margin-top: 12px; overflow: hidden; }
+.progress-fill { height: 100%; width: 65%; background: var(--red); border-radius: 10px; transition: width .4s; }
+
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 18px 0; }
+.metric-card { height: 108px; background: #fff; border: 1px solid var(--line); border-radius: 10px; display: flex; align-items: center; gap: 14px; padding: 18px; }
+.metric-icon { width: 44px; height: 44px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; }
+.metric-icon.red { background: #fff0f1; color: var(--red); }
+.metric-icon.blue { background: #edf3ff; color: #4775d1; }
+.metric-icon.amber { background: #fff6df; color: #c99022; }
+.metric-card small, .metric-card strong, .metric-card span { display: block; }
+.metric-card small { color: var(--muted); font-size: 10px; }
+.metric-card strong { font: 800 18px "Manrope"; margin: 5px 0 4px; }
+.metric-card span { color: var(--muted); font-size: 10px; }
+.green-dot { display: inline-block; width: 6px; height: 6px; background: var(--green); border-radius: 50%; margin-right: 4px; }
+
+.content-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.workflow-panel, .recommendations { min-height: 330px; padding: 22px; }
+.panel-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.panel-header h3 { margin: 0; font: 800 15px "Manrope"; }
+.text-button { border: 0; background: transparent; color: var(--red); font-size: 11px; }
+.workflow { margin-top: 18px; display: grid; }
+.step { min-height: 49px; display: flex; align-items: flex-start; gap: 12px; position: relative; }
+.step:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 31px; height: 18px; border-left: 1px solid #dde2e8; }
+.step-number { width: 31px; height: 31px; border: 1px solid #dde2e8; border-radius: 50%; display: grid; place-items: center; color: #9ba3af; font-size: 11px; background: #fff; flex: 0 0 auto; }
+.step.complete .step-number { background: #eaf8f3; border-color: #bfe8d7; color: var(--green); }
+.step.current .step-number { background: var(--red); border-color: var(--red); color: #fff; }
+.step strong, .step small { display: block; }
+.step strong { font-size: 12px; margin-top: 2px; }
+.step small { color: var(--muted); font-size: 10px; margin-top: 4px; }
+
+.scenario-list { margin-top: 16px; display: grid; gap: 9px; }
+.scenario { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 11px; }
+.scenario-type { width: 38px; height: 38px; border-radius: 7px; background: #f2f4f7; display: grid; place-items: center; font-weight: 800; font-size: 11px; }
+.scenario strong, .scenario small { display: block; }
+.scenario strong { font-size: 11px; }
+.scenario small { color: var(--muted); font-size: 9px; margin-top: 3px; }
+.scenario .chance { font: 800 14px "Manrope"; }
+
+.page-heading { height: 66px; display: flex; align-items: flex-start; justify-content: space-between; }
+.page-heading h2 { margin: 0; font: 800 21px "Manrope"; }
+.primary-button, .secondary-button { border: 0; border-radius: 7px; height: 38px; padding: 0 16px; font-size: 11px; font-weight: 700; }
+.primary-button { background: var(--red); color: #fff; box-shadow: 0 5px 12px rgba(239,51,64,.16); }
+.secondary-button { background: #202939; color: #fff; }
+.form-panel { padding: 24px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.form-grid label, .review-card label { color: #5d6675; font-size: 11px; font-weight: 600; }
+.form-grid input, .form-grid select, .review-card textarea, textarea { width: 100%; margin-top: 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; height: 42px; padding: 0 12px; color: var(--ink); outline: none; }
+.form-panel > form > label { display: block; margin-top: 18px; color: #5d6675; font-size: 11px; font-weight: 600; }
+textarea { height: auto; padding: 12px; resize: vertical; }
+.form-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+.data-table { margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.table-row { display: grid; grid-template-columns: 1.5fr .7fr 1fr .4fr; align-items: center; min-height: 48px; border-top: 1px solid var(--line); padding: 0 14px; font-size: 11px; }
+.table-row:first-child { border-top: 0; }
+.table-head { min-height: 38px; background: #f7f8fa; color: #929aa7; font-size: 9px; text-transform: uppercase; letter-spacing: .5px; }
+.badge { width: fit-content; border-radius: 20px; padding: 4px 8px; font-size: 9px; }
+.badge.success { background: #eaf8f3; color: #13845e; }
+.badge.amber { background: #fff4d9; color: #a67515; }
+.toast { margin-top: 14px; padding: 10px 12px; border-radius: 7px; background: #eaf8f3; color: #137251; font-size: 11px; }
+
+.simulation-progress { height: 82px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 0 22px; }
+.simulation-progress strong, .simulation-progress small { display: block; }
+.simulation-progress strong { font-size: 12px; }
+.simulation-progress small { color: var(--muted); margin-top: 4px; }
+.spinner { width: 30px; height: 30px; border: 3px solid #edf0f4; border-top-color: var(--red); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.simulation-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+.simulation-card { height: 92px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; padding: 20px; }
+.simulation-card:last-child { border-right: 0; }
+.simulation-card small { color: var(--muted); font-size: 10px; }
+.simulation-card strong { margin-top: 7px; font: 800 15px "Manrope"; }
+.green-text { color: var(--green); }
+.chart { height: 280px; display: flex; align-items: flex-end; gap: 7px; padding: 35px 28px 30px; background: linear-gradient(#fff, #fff) padding-box; }
+.chart-bar { flex: 1; min-width: 8px; background: #dfe4ea; border-radius: 4px 4px 0 0; position: relative; transition: height .5s; }
+.chart-bar.hot { background: var(--red); }
+
+.plans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.plan-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.plan-card.recommended { border-top: 3px solid var(--red); }
+.plan-title { display: flex; align-items: center; justify-content: space-between; }
+.plan-title strong { font: 800 16px "Manrope"; }
+.plan-card .badge { background: #fff0f1; color: var(--red); }
+.plan-card dl { margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.plan-card dt { color: var(--muted); font-size: 9px; }
+.plan-card dd { margin: 5px 0 0; font-size: 12px; font-weight: 700; }
+.timeline { display: flex; gap: 5px; margin-top: 16px; }
+.tire { flex: 1; height: 28px; border-radius: 5px; display: grid; place-items: center; color: #fff; font-size: 9px; }
+.tire.hard { background: #66717f; } .tire.medium { background: #d7a20a; } .tire.soft { background: #df3341; }
+
+.reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.review-card { padding: 20px; }
+.review-person { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.review-person strong, .review-person small { display: block; }
+.review-person strong { font-size: 12px; }
+.review-person small { color: var(--muted); margin-top: 2px; }
+.review-person .badge { margin-left: auto; }
+.blue-avatar { background: #4775d1; }
+.review-card textarea { display: block; }
+.review-card .secondary-button { width: 100%; margin-top: 12px; }
+
+.global-toast { position: fixed; right: 28px; bottom: 28px; background: #182131; color: #fff; border-radius: 8px; padding: 13px 16px; font-size: 11px; transform: translateY(80px); opacity: 0; transition: .25s; z-index: 20; }
+.global-toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 950px) {
+  .sidebar { width: 76px; }
+  .brand > div:last-child, .nav-item span:last-child, .sidebar-footer div:last-child { display: none; }
+  .brand { padding: 0 3px; }
+  .nav-item { justify-content: center; }
+  main { margin-left: 76px; }
+  .content-grid, .plans-grid, .reviews-grid { grid-template-columns: 1fr; }
+}

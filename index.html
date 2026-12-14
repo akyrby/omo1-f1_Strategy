@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pit Strategy | Formule 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P<span>1</span></div>
+        <div>
+          <strong>PIT STRATEGY</strong>
+          <small>RACE CONTROL</small>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-icon">⌂</span><span>Přehled</span>
+        </button>
+        <button class="nav-item" data-view="race">
+          <span class="nav-icon">◫</span><span>Závodní data</span>
+        </button>
+        <button class="nav-item" data-view="preferences">
+          <span class="nav-icon">◎</span><span>Preference jezdce</span>
+        </button>
+        <button class="nav-item" data-view="simulation">
+          <span class="nav-icon">⌁</span><span>Simulace</span>
+        </button>
+        <button class="nav-item" data-view="plans">
+          <span class="nav-icon">▦</span><span>Plány A–D</span>
+        </button>
+        <button class="nav-item" data-view="reviews">
+          <span class="nav-icon">✓</span><span>Kontroly</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <div><strong>Systém připraven</strong><small>Poslední sync: právě teď</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AKTIVNÍ ZÁVOD</p>
+          <h1 id="race-title">Grand Prix Monaka 2026</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" title="Notifikace">♢<span class="notification"></span></button>
+          <button class="profile-button"><span class="avatar">MS</span><span><strong>Matěj Sobotka</strong><small>Head of Strategy</small></span></button>
+        </div>
+      </header>
+
+      <section id="overview" class="view active">
+        <div class="race-banner">
+          <div>
+            <p class="eyebrow">PŘÍPRAVA STRATEGIE</p>
+            <h2>Monaco Grand Prix</h2>
+            <p>24. května 2026 · Circuit de Monaco · 78 kol</p>
+          </div>
+          <div class="race-progress">
+            <span>Postup přípravy</span>
+            <strong id="progress-label">65 %</strong>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <article class="metric-card">
+            <div class="metric-icon red">▥</div>
+            <div><small>Počasí</small><strong>23 °C</strong><span><i class="green-dot"></i> Sucho / 5 % deště</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon blue">◷</div>
+            <div><small>Výhled SC / VSC</small><strong>18 % / 31 %</strong><span>Střední riziko</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon amber">◉</div>
+            <div><small>Stav simulace</small><strong id="simulation-state">Dokončeno</strong><span id="simulation-detail">10 000 běhů</span></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel workflow-panel">
+            <div class="panel-header">
+              <div><p class="eyebrow">PRACOVNÍ TOK</p><h3>Postup přípravy</h3></div>
+              <button class="text-button" data-view-jump="plans">Zobrazit plány →</button>
+            </div>
+            <div class="workflow">
+              <div class="step complete"><div class="step-number">✓</div><div><strong>Validace dat</strong><small>6 vstupních zdrojů ověřeno</small></div></div>
+              <div class="step complete"><div class="step-number">✓</div><div><strong>Preference jezdce</strong><small>Oba jezdci dokončili formulář</small></div></div>
+              <div class="step current"><div class="step-number">3</div><div><strong>Sestavení plánu</strong><small>Pracovní verze strategie v3</small></div></div>
+              <div class="step"><div class="step-number">4</div><div><strong>Kontrola a revize</strong><small>Čeká na potvrzení</small></div></div>
+              <div class="step"><div class="step-number">5</div><div><strong>Uzamčení a distribuce</strong><small>Finální brief pro tým</small></div></div>
+            </div>
+          </section>
+
+          <section class="panel recommendations">
+            <div class="panel-header">
+              <div><p class="eyebrow">MODEL VÝSLEDKŮ</p><h3>Doporučené scénáře</h3></div>
+            </div>
+            <div id="scenario-list" class="scenario-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="race" class="view">
+        <div class="page-heading"><div><p class="eyebrow">VSTUPNÍ DATA</p><h2>Závodní data</h2></div><button class="primary-button" id="validate-data">Ověřit data</button></div>
+        <div class="panel form-panel">
+          <div class="form-grid">
+            <label>Název Velké ceny<input value="Grand Prix Monaka"></label>
+            <label>Okruh<input value="Circuit de Monaco"></label>
+            <label>Datum závodu<input type="date" value="2026-05-24"></label>
+            <label>Počet kol<input type="number" value="78"></label>
+          </div>
+          <div class="data-table">
+            <div class="table-row table-head"><span>Zdroj</span><span>Stav</span><span>Čas získání</span><span>Verze</span></div>
+            <div class="table-row"><span>FIA – startovní listina</span><span class="badge success">Validní</span><span>12.05.2026 08:42 UTC</span><span>v4</span></div>
+            <div class="table-row"><span>Telemetrie FP1–FP3</span><span class="badge success">Validní</span><span>23.05.2026 17:16 UTC</span><span>v12</span></div>
+            <div class="table-row"><span>Počasí a pneumatiky</span><span class="badge success">Validní</span><span>24.05.2026 07:05 UTC</span><span>v7</span></div>
+            <div class="table-row"><span>Odhad SC / VSC</span><span class="badge success">Validní</span><span>24.05.2026 07:10 UTC</span><span>v2</span></div>
+          </div>
+          <div id="validation-message" class="toast" hidden></div>
+        </div>
+      </section>
+
+      <section id="preferences" class="view">
+        <div class="page-heading"><div><p class="eyebrow">JEZDEC</p><h2>Preference jezdce</h2></div></div>
+        <div class="panel form-panel">
+          <form id="preferences-form">
+            <div class="form-grid">
+              <label>Jezdec<select><option>Lewis Hamilton – vůz 44</option><option>Charles Leclerc – vůz 16</option></select></label>
+              <label>Preferovaný styl<select name="style"><option value="aggressive">Agresivní</option><option value="balanced" selected>Vyvážený</option><option value="conservative">Konzervativní</option></select></label>
+              <label>Rizikový profil<select name="risk"><option>Nízké riziko</option><option selected>Střední riziko</option><option>Vysoké riziko</option></select></label>
+              <label>Přehlednost position
+                <select><option>Priorita kvality vůle</option><option selected>Priorita pozice v závodě</option></select>
+              </label>
+            </div>
+            <label>Poznámka<textarea name="note" rows="4">V Monaku preferuji minimální počet výměn a stabilní úsek na medium pneumatice.</textarea></label>
+            <div class="form-actions"><button type="submit" class="primary-button">Uložit preference</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="simulation" class="view">
+        <div class="page-heading"><div><p class="eyebrow">MONTE CARLO</p><h2>Simulační výpočty</h2></div><button class="primary-button" id="run-simulation">Spustit simulaci</button></div>
+        <div class="panel">
+          <div id="simulation-progress" class="simulation-progress" hidden>
+            <div class="spinner"></div><div><strong>Probíhá Monte Carlo simulace</strong><small id="run-detail">Připravuji parametry…</small></div>
+          </div>
+          <div class="simulation-grid">
+            <div class="simulation-card"><small>Počet běhů</small><strong>10 000</strong></div>
+            <div class="simulation-card"><strong>Verze modelu</strong><strong>MC-2026.4</strong></div>
+            <div class="simulation-card"><small>Konfigurace</small><strong>v3</strong></div>
+            <div class="simulation-card"><small>Stav</small><strong id="run-status" class="green-text">Dokončeno</strong></div>
+          </div>
+          <div class="chart" id="simulation-chart"></div>
+        </div>
+      </section>
+
+      <section id="plans" class="view">
+        <div class="page-heading"><div><p class="eyebrow">STRATEGICKÉ VARIANTY</p><h2>Plány A–D</h2></div><button class="primary-button" id="save-plans">Uložit pracovní verzi</button></div>
+        <div class="plans-grid" id="plans-grid"></div>
+      </section>
+
+      <section id="reviews" class="view">
+        <div class="page-heading"><div><p class="eyebrow">PARALELNÍ KONTROLA</p><h2>Kontroly strategie</h2></div></div>
+        <div class="reviews-grid">
+          <section class="panel review-card">
+            <div class="review-person"><span class="avatar">LH</span><div><strong>L. Hamilton</strong><small>Driver review</small></div><span class="badge amber">Čeká</span></div>
+            <label>Připomínky<textarea id="driver-comment" rows="5">Plán A je agresivní, ale na Medium v 1. stintu může být přehřátý.</textarea></label>
+            <button class="secondary-button review-submit" data-role="Jezdec">Odeslat kontrolu jezdce</button>
+          </section>
+          <section class="panel review-card">
+            <div class="review-person"><span class="avatar blue-avatar">PK</span><div><strong>P. Kovář</strong><small>Race engineer</small></div><span class="badge amber">Čeká</span></div>
+            <label>Technické poznámky<textarea id="engineer-comment" rows="5">Doporučuji ponechat pit window mezi 24.–29. kolem při SC.</textarea></label>
+            <button class="secondary-button review-submit" data-role="Inženýr">Odeslat technickou kontrolu</button>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="global-toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
